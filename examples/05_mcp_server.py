@@ -64,7 +64,8 @@ def main():
     console.print(f"  run_query('SELECT department, COUNT(*), AVG(salary) FROM users GROUP BY department') →")
     console.print(f"    {run_query('SELECT department, COUNT(*) as cnt, AVG(salary) as avg_salary FROM users GROUP BY department')}")
     console.print(f"  run_query('SELECT * FROM orders WHERE status=?') →")
-    console.print(f"    {run_query(\"SELECT product, amount, status FROM orders WHERE status='pending'\")}")
+    pending_orders_query = "SELECT product, amount, status FROM orders WHERE status='pending'"
+    console.print(f"    {run_query(pending_orders_query)}")
 
     # 安全测试
     console.print("\n[bold]🔒 安全测试：[/bold]")
